@@ -1,0 +1,88 @@
+.controls {
+  display: grid;
+  column-gap: 0.5rem;
+  row-gap: 0.5rem;
+  align-items: end;
+
+  /* BASE (mobile):
+     - 3 equal columns for selections (single row, no wrap)
+     - 2nd row: search + apply, same total width as row 1
+  */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas:
+    "sel1 sel2 sel3"
+    "search search apply";
+}
+
+/* Map selection items to the areas (assumes 3 dropdowns) */
+.sel-0 { grid-area: sel1; }
+.sel-1 { grid-area: sel2; }
+.sel-2 { grid-area: sel3; }
+
+.search-col { grid-area: search; }
+.apply-col  { grid-area: apply; display: flex; justify-content: flex-end; }
+
+/* Ensure Carbon components can actually shrink to fit without overflow */
+.selection-item .cds--list-box,
+.selection-item .cds--dropdown,
+.selection-item .cds--list-box__field,
+.search-col .cds--search,
+.search-col .cds--search-input {
+  width: 100% !important;
+  min-width: 0 !important; /* override Carbon inline min-width */
+}
+
+/* Promote search+apply into the first row when space allows */
+@media (min-width: 992px) {
+  .controls {
+    /* 3 selections + a wider search + auto-sized apply */
+    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(14rem, 2fr) auto;
+    grid-template-areas: "sel1 sel2 sel3 search apply";
+  }
+}
+
+/* Avatars */
+.avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 999px;
+  border: 1px solid var(--cds-border-subtle, #e0e0e0);
+  background-color: var(--cds-layer, #f4f4f4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0;
+  cursor: pointer;
+}
+
+.avatar.is-selected {
+  outline: 2px solid var(--cds-focus, #0f62fe);
+  outline-offset: 0;
+}
+
+.tiny-scrollbar {
+  overflow-x:scroll; /* enables both horizontal + vertical */
+
+  /* Firefox */
+  scrollbar-width: none;
+  scrollbar-color: rgba(100, 100, 100, 0.5) transparent;
+  
+  /* Momentum scroll for iOS Safari */
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Chrome, Edge, Safari (WebKit-based) */
+.tiny-scrollbar::-webkit-scrollbar {
+  width: 6px;   /* vertical */
+  height: 6px;  /* horizontal */
+}
+
+.tiny-scrollbar::-webkit-scrollbar-track {
+  background: transparent; /* hidden track */
+}
+
+.tiny-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 100, 100, 0.5); 
+  border-radius: 3px;
+}

@@ -1,0 +1,10 @@
+gpxpy
+matplotlib
+pandas
+scipy
+plotly
+pillow
+dash
+dash_daq
+dash_bootstrap_components
+dash_leaflet

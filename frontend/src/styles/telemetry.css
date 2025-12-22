@@ -1,0 +1,66 @@
+@import "leaflet/dist/leaflet.css";
+@import "@carbon/charts/styles.css";
+
+/* Telemetry-specific styles */
+.telemetry-dashboard-page .toolbar { 
+  display: flex; 
+  gap: var(--cds-spacing-05); 
+  align-items: center; 
+  margin-bottom: var(--cds-spacing-06); 
+  flex-wrap: wrap; 
+}
+
+.telemetry-dashboard-page .toolbar-right { 
+  margin-left: auto; 
+  display: flex; 
+  gap: var(--cds-spacing-04); 
+  align-items: center; 
+}
+
+/* Metrics inside Carbon Grid + Tile */
+.metrics-grid .title { 
+  color: var(--cds-text-secondary); 
+  font-size: 12px; 
+  text-transform: uppercase; 
+  letter-spacing: 0.5px; 
+}
+
+.metrics-grid .value { 
+  font-size: 18px; 
+  font-weight: 700; 
+  margin-top: 4px; 
+}
+
+.metrics-grid .sub { 
+  color: var(--cds-text-secondary); 
+  margin-top: 2px; 
+  font-size: 12px; 
+}
+
+.map-panel { 
+  padding: var(--cds-spacing-04); 
+}
+
+.map-root { 
+  height: 60vh; 
+  min-height: 400px;
+  border-radius: 6px; 
+  overflow: hidden; 
+}
+
+/* Keep Leaflet controls above Carbon tiles */
+.map-root .leaflet-top, 
+.map-root .leaflet-bottom { 
+  z-index: 1000; 
+}
+
+.loading { 
+  opacity: 0.9; 
+  padding: var(--cds-spacing-03) 0; 
+}
+
+@media (max-width: 1024px) {
+  .map-root { 
+    height: 42vh; 
+  }
+}

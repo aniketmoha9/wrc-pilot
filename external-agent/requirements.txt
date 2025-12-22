@@ -1,0 +1,8 @@
+fastapi
+pydantic
+uvicorn
+ibm_watsonx_ai 
+python-dotenv
+pymilvus
+langchain_community
+crewai[tools]
